@@ -1,0 +1,2 @@
+REVOKE SELECT ON TABLE public.products FROM anon, authenticated;
+GRANT SELECT (id, slug, name, category, short, use_place, pests, price, available, regulated, image_url, usage, safety, storage_note, sort_order, created_at, updated_at) ON TABLE public.products TO anon, authenticated;

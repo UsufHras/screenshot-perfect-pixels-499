@@ -107,7 +107,7 @@ export const process = [
 
 export type Product = {
   slug: string; name: string; category: string; short: string; use: string; pests: string[];
-  price: number; available: boolean; regulated?: boolean; image: string;
+  price: number; available: boolean; regulated?: boolean; stockQuantity?: number | null; image: string;
   usage: string; safety: string[]; storage: string;
 };
 

@@ -12,4 +12,5 @@ Admin modules for the pest-control site (each: DB table + admin page + storefron
 - [ ] Email alerts to the business — blocked on a custom email domain (not yet configured)
 - [x] Real business profile and contact content — doctor name, title, qualifications, experience, served sectors, phone/WhatsApp, email, and location updated
 - [x] Doctor portrait — uploaded photo now appears on the homepage and About page
+- [x] Admin product inventory — nullable quantities, per-product editing, and stock overview in the products page
 - [ ] Real product photos, real prices/delivery fee

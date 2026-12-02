@@ -1,27 +1,28 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { createProduct, updateProduct, deleteProduct, type ProductInput } from "@/lib/products.functions";
-import { useProductRows, toProduct } from "@/lib/use-products";
+import { useAdminProductRows, toProduct } from "@/lib/use-products";
 import { supabase } from "@/integrations/supabase/client";
 import { fmt, type Product } from "@/lib/data";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
+import { getStockState, parseStockQuantity } from "@/lib/product-inventory";
 import { NoAccess } from "./submissions";
 
 type FormState = {
   name: string; slug: string; category: string; short: string; usePlace: string;
-  pests: string; price: string; usage: string; safety: string; storage: string;
+  pests: string; price: string; stockQuantity: string; usage: string; safety: string; storage: string;
   available: boolean; regulated: boolean;
 };
 
 const emptyForm: FormState = {
-  name: "", slug: "", category: "", short: "", usePlace: "", pests: "", price: "",
+  name: "", slug: "", category: "", short: "", usePlace: "", pests: "", price: "", stockQuantity: "",
   usage: "", safety: "", storage: "", available: true, regulated: false,
 };
 
 function toForm(p: Product): FormState {
   return {
     name: p.name, slug: p.slug, category: p.category, short: p.short, usePlace: p.use,
-    pests: p.pests.join("، "), price: String(p.price), usage: p.usage,
+    pests: p.pests.join("، "), price: String(p.price), stockQuantity: p.stockQuantity == null ? "" : String(p.stockQuantity), usage: p.usage,
     safety: p.safety.join("\n"), storage: p.storage, available: p.available, regulated: !!p.regulated,
   };
 }
@@ -34,6 +35,7 @@ function payload(f: FormState, imageUrl: string): ProductInput {
     usePlace: f.usePlace.trim(),
     pests: f.pests.split(/[,،]/).map((s) => s.trim()).filter(Boolean),
     price: Number(f.price) || 0,
+    stockQuantity: parseStockQuantity(f.stockQuantity),
     available: f.available,
     regulated: f.regulated,
     imageUrl,
@@ -52,7 +54,7 @@ export function ProductsAdmin() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { data: rows, isLoading, error: accessError } = useProductRows();
+  const { data: rows, isLoading, error: accessError } = useAdminProductRows();
   const products = (rows ?? []).map(toProduct);
   const pathBySlug = new Map((rows ?? []).map((r) => [r.slug, r.image_url]));
   const idBySlug = new Map((rows ?? []).map((r) => [r.slug, r.id]));
@@ -64,7 +66,14 @@ export function ProductsAdmin() {
     setEditing({ id: p.slug, imagePath: pathBySlug.get(p.slug) ?? "", form: toForm(p) });
   };
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: ["products"] });
+  const refresh = () => Promise.all([
+    queryClient.invalidateQueries({ queryKey: ["products"] }),
+    queryClient.invalidateQueries({ queryKey: ["admin-products"] }),
+  ]);
+
+  const recordedStock = products.filter((p) => p.stockQuantity != null);
+  const recordedUnits = recordedStock.reduce((total, p) => total + (p.stockQuantity ?? 0), 0);
+  const emptyStock = recordedStock.filter((p) => p.stockQuantity === 0).length;
 
   const save = async () => {
     if (!editing) return;
@@ -116,6 +125,20 @@ export function ProductsAdmin() {
         <button onClick={startAdd} className="btn btn-primary"><Plus className="size-4" />منتج جديد</button>
       </div>
 
+      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: "إجمالي المنتجات", value: products.length },
+          { label: "منتجات لها كمية مسجلة", value: recordedStock.length },
+          { label: "مجموع الوحدات المسجلة", value: recordedUnits },
+          { label: "منتجات نفد مخزونها", value: emptyStock },
+        ].map((stat) => (
+          <div key={stat.label} className="card-soft p-4">
+            <p className="text-sm text-muted-foreground">{stat.label}</p>
+            <p className="mt-2 text-2xl font-extrabold text-primary-deep">{isLoading ? "…" : stat.value}</p>
+          </div>
+        ))}
+      </div>
+
       {isLoading && <p className="py-16 text-center text-muted-foreground">جارٍ التحميل...</p>}
       {!isLoading && products.length === 0 && (
         <p className="card-soft py-16 text-center text-muted-foreground">لا توجد منتجات بعد. أضف أول منتج.</p>
@@ -129,6 +152,9 @@ export function ProductsAdmin() {
               <p className="truncate font-extrabold text-primary-deep">{p.name}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{p.category}</p>
               <p className="mt-1 text-sm font-bold">{fmt(p.price)}</p>
+              <p className={`mt-1 text-xs font-bold ${getStockState(p.stockQuantity) === "empty" ? "text-destructive" : getStockState(p.stockQuantity) === "in-stock" ? "text-primary" : "text-muted-foreground"}`}>
+                {getStockState(p.stockQuantity) === "empty" ? "نفد المخزون" : getStockState(p.stockQuantity) === "in-stock" ? `المخزون: ${p.stockQuantity} وحدة` : "المخزون غير محدد"}
+              </p>
               <p className={`text-xs font-bold ${p.available ? "text-primary" : "text-destructive"}`}>{p.available ? "متوفر" : "غير متوفر"}</p>
               <div className="mt-2 flex gap-1.5">
                 <button onClick={() => startEdit(p)} className="btn btn-outline !p-2" aria-label="تعديل"><Pencil className="size-4" /></button>
@@ -154,6 +180,9 @@ export function ProductsAdmin() {
                 <datalist id="product-cats">{categoryOptions.map((c) => <option key={c} value={c} />)}</datalist></label>
               <label><span className="mb-1 block text-sm font-bold">السعر (ج.م) *</span>
                 <input className="field" type="number" min="0" value={editing.form.price} onChange={(e) => setEditing({ ...editing, form: { ...editing.form, price: e.target.value } })} /></label>
+              <label><span className="mb-1 block text-sm font-bold">كمية المخزون (وحدة)</span>
+                <input className="field" type="number" min="0" step="1" inputMode="numeric" placeholder="غير محدد" value={editing.form.stockQuantity} onChange={(e) => setEditing({ ...editing, form: { ...editing.form, stockQuantity: e.target.value } })} />
+                <span className="mt-1 block text-xs text-muted-foreground">اتركه فارغًا إذا لم تُسجل الكمية بعد.</span></label>
               <label className="sm:col-span-2"><span className="mb-1 block text-sm font-bold">وصف قصير</span>
                 <input className="field" value={editing.form.short} onChange={(e) => setEditing({ ...editing, form: { ...editing.form, short: e.target.value } })} /></label>
               <label><span className="mb-1 block text-sm font-bold">الاستخدامات المناسبة</span>
