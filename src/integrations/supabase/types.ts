@@ -29,6 +29,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string[]
           category?: string
@@ -80,6 +81,7 @@ export type Database = {
           usage: string
           use_place: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category?: string
@@ -125,16 +127,17 @@ export type Database = {
       submissions: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           kind: string
           name: string | null
           phone: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           kind: string
           name?: string | null
@@ -143,7 +146,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           kind?: string
           name?: string | null
@@ -158,6 +161,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
