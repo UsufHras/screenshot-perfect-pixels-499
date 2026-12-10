@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 // Public read-only streaming endpoint for product photos stored in the
 // private "products" bucket. Only serves safe object paths from that bucket.
 export const Route = createFileRoute("/api/public/product-image")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ request }) => {

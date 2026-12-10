@@ -4,6 +4,7 @@ import { services } from "@/lib/data";
 import { Container, PageHero, Field, Success, meta } from "@/components/site";
 
 export const Route = createFileRoute("/booking")({
+  staticData: { sitemap: true },
   head: () => meta("احجز خدمة أو اطلب معاينة", "احجز خدمة مكافحة آفات أو اطلب معاينة لمنزلك أو منشأتك."),
   component: Booking,
 });

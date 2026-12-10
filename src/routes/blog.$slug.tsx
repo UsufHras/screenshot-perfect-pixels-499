@@ -6,6 +6,7 @@ import { Container, meta } from "@/components/site";
 import { PostCard } from "@/components/cards";
 
 export const Route = createFileRoute("/blog/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params, context }) => {
     const rows = await context.queryClient.ensureQueryData(articlesQuery);
     const p = rows.map(toArticle).find((x) => x.slug === params.slug);

@@ -5,6 +5,7 @@ import { SITE, waLink } from "@/lib/data";
 import { Container, PageHero, Field, Success, meta } from "@/components/site";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => meta("تواصل معنا", "تواصل معنا عبر الهاتف أو واتساب أو البريد الإلكتروني."),
   component: Contact,
 });

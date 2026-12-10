@@ -6,6 +6,7 @@ import { Container, PageHero, meta } from "@/components/site";
 import { PostCard } from "@/components/cards";
 
 export const Route = createFileRoute("/blog/")({
+  staticData: { sitemap: true },
   head: () => meta("المعرفة والوقاية", "مقالات علمية ونصائح عملية للوقاية من الحشرات والقوارض في المنازل والمنشآت."),
   loader: ({ context }) => context.queryClient.ensureQueryData(articlesOptions),
   component: Blog,

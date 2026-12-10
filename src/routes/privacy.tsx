@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Container, PageHero, meta } from "@/components/site";
 
 export const Route = createFileRoute("/privacy")({
+  staticData: { sitemap: true },
   head: () => meta("سياسة الخصوصية", "كيف نجمع بياناتك ونستخدمها ونحميها."),
   component: () => (
     <>

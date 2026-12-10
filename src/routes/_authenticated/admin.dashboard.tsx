@@ -7,6 +7,7 @@ import { useProducts } from "@/lib/use-products";
 import { ShoppingBag, Sparkles, Stethoscope, CalendarCheck, Package, AlertTriangle, Users, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "الرئيسية — لوحة التحكم" }] }),
   component: Dashboard,
 });

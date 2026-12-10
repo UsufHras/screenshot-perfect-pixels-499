@@ -42,12 +42,17 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "عيادة مكافحة الآفات" },
-      { name: "description", content: "حلول علمية وآمنة لمكافحة الآفات واستشارات متخصصة." },
+      { title: "مكافحة الآفات للمنازل والمنشآت | د. محمود حسان" },
+      { name: "description", content: "استشارات متخصصة ومكافحة احترافية ومنتجات فعالة للوقاية من الآفات وحماية المنازل والمنشآت." },
+      { property: "og:title", content: "مكافحة الآفات للمنازل والمنشآت | د. محمود حسان" },
+      { property: "og:description", content: "استشارات متخصصة ومكافحة احترافية ومنتجات فعالة للوقاية من الآفات وحماية المنازل والمنشآت." },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "د. محمود حسان | الإدارة المتكاملة للآفات" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -56,6 +61,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "د. محمود حسان | الإدارة المتكاملة للآفات",
+        url: "https://drmahmoudhassan.lovable.app",
+        description: "استشارات متخصصة ومكافحة احترافية ومنتجات فعالة للوقاية من الآفات وحماية المنازل والمنشآت.",
+      }),
+    }],
   }),
   shellComponent: RootShell,
   component: RootComponent,

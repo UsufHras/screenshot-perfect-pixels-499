@@ -4,6 +4,7 @@ import { services } from "@/lib/data";
 import { Container, PageHero, Field, Success, meta } from "@/components/site";
 
 export const Route = createFileRoute("/quote")({
+  staticData: { sitemap: true },
   head: () => meta("اطلب عرض سعر", "عروض أسعار لبرامج مكافحة الآفات للمطاعم والفنادق والمصانع والمخازن والمنشآت."),
   component: Quote,
 });

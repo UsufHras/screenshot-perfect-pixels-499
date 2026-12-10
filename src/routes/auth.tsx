@@ -4,7 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Container, PageHero, Field, meta } from "@/components/site";
 
 export const Route = createFileRoute("/auth")({
-  head: () => meta("تسجيل الدخول", "تسجيل دخول الإدارة للاطلاع على الطلبات والحجوزات."),
+  staticData: { sitemap: false },
+  head: () => ({ ...meta("تسجيل الدخول", "تسجيل دخول الإدارة للاطلاع على الطلبات والحجوزات."), meta: [...meta("تسجيل الدخول", "تسجيل دخول الإدارة للاطلاع على الطلبات والحجوزات.").meta, { name: "robots", content: "noindex" }] }),
   component: AuthPage,
 });
 

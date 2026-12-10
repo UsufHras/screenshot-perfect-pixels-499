@@ -4,6 +4,7 @@ import { services, process } from "@/lib/data";
 import { Container, meta } from "@/components/site";
 
 export const Route = createFileRoute("/services/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const s = services.find((x) => x.slug === params.slug);
     if (!s) throw notFound();

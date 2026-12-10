@@ -8,7 +8,8 @@ import { Container, Field, Success, meta } from "@/components/site";
 import { Summary } from "./cart";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => meta("إتمام الطلب", "أدخل بيانات التوصيل واختر طريقة الدفع."),
+  staticData: { sitemap: false },
+  head: () => ({ ...meta("إتمام الطلب", "أدخل بيانات التوصيل واختر طريقة الدفع."), meta: [...meta("إتمام الطلب", "أدخل بيانات التوصيل واختر طريقة الدفع.").meta, { name: "robots", content: "noindex" }] }),
   component: Checkout,
 });
 

@@ -8,6 +8,7 @@ import { Container, SectionTitle, meta } from "@/components/site";
 import { ServiceCard, ProductCard, PostCard } from "@/components/cards";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => meta("حلول علمية وآمنة لمكافحة الآفات", "استشارات متخصصة، مكافحة احترافية، ومنتجات فعالة لحماية منزلك ومنشأتك من الآفات."),
   loader: ({ context }) => {
     context.queryClient.ensureQueryData(productsOptions);

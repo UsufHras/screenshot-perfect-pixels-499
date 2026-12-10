@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Container, PageHero, meta } from "@/components/site";
 
 export const Route = createFileRoute("/terms")({
+  staticData: { sitemap: true },
   head: () => meta("الشروط والأحكام", "الشروط والأحكام الخاصة باستخدام الموقع والخدمات والمتجر."),
   component: () => (
     <>

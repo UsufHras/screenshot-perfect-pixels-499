@@ -7,6 +7,7 @@ import { Container, PageHero, meta } from "@/components/site";
 import { ProductCard } from "@/components/cards";
 
 export const Route = createFileRoute("/store/")({
+  staticData: { sitemap: true },
   head: () => meta("متجر مكافحة الآفات", "مبيدات ومصائد وطعوم ومعدات مكافحة آفات مع إرشادات استخدام آمنة."),
   loader: ({ context }) => context.queryClient.ensureQueryData(productsOptions),
   component: Store,

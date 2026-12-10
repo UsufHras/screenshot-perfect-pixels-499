@@ -4,6 +4,7 @@ import { doctorExperience, doctorQualifications, images, servedSectors, SITE } f
 import { Container, meta } from "@/components/site";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => meta("عن الدكتور", "تعرف على خبرة ومؤهلات الدكتور المتخصص في علم الحشرات ومكافحة الآفات."),
   component: About,
 });
@@ -27,7 +28,7 @@ function About() {
         <img src={images.doctor} alt={SITE.name} width={960} height={1200} className="aspect-[4/5] w-full rounded-3xl object-cover md:col-span-2" />
         <div className="md:col-span-3 fade-up">
           <span className="eyebrow">عن الدكتور</span>
-          <h1 className="mt-4 text-4xl font-extrabold text-primary-deep">{SITE.name}</h1>
+          <h1 className="mt-4 text-4xl font-extrabold text-primary-deep">عن {SITE.name}، {SITE.title}</h1>
           <p className="mt-2 text-lg font-semibold text-primary">{SITE.title}</p>
           <p className="mt-5 text-muted-foreground">متخصص في الإدارة المتكاملة للآفات، بخبرة {doctorExperience} ومؤهلات أكاديمية في علوم زراعية – قسم الحشرات. يقدم تشخيصًا وخطط مكافحة متخصصة للمنازل والمنشآت.</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">

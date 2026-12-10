@@ -4,6 +4,7 @@ import { Container, PageHero, meta } from "@/components/site";
 import { ServiceCard } from "@/components/cards";
 
 export const Route = createFileRoute("/services/")({
+  staticData: { sitemap: true },
   head: () => meta("خدمات مكافحة الآفات", "مكافحة الحشرات والقوارض وبق الفراش والنمل الأبيض وبرامج وقائية للمنشآت."),
   component: () => (
     <>

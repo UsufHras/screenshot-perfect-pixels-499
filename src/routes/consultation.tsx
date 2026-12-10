@@ -4,6 +4,7 @@ import { useSubmit } from "@/lib/use-submit";
 import { Container, PageHero, Field, Success, meta } from "@/components/site";
 
 export const Route = createFileRoute("/consultation")({
+  staticData: { sitemap: true },
   head: () => meta("استشر الدكتور", "اطلب استشارة متخصصة في مكافحة الآفات للمنازل والمنشآت مع إمكانية رفع الصور والفيديو."),
   component: Consultation,
 });

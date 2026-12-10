@@ -5,7 +5,8 @@ import { fmt, DELIVERY_FEE } from "@/lib/data";
 import { Container, meta } from "@/components/site";
 
 export const Route = createFileRoute("/cart")({
-  head: () => meta("سلة المشتريات", "راجع منتجاتك قبل إتمام الطلب."),
+  staticData: { sitemap: false },
+  head: () => ({ ...meta("سلة المشتريات", "راجع منتجاتك قبل إتمام الطلب."), meta: [...meta("سلة المشتريات", "راجع منتجاتك قبل إتمام الطلب.").meta, { name: "robots", content: "noindex" }] }),
   component: Cart,
 });
 
@@ -31,9 +32,9 @@ function Cart() {
                 <p className="text-sm text-muted-foreground">{fmt(p.price)}</p>
               </div>
               <div className="flex items-center rounded-xl border">
-                <button onClick={() => setQty(p.slug, qty + 1)} className="p-2"><Plus className="size-4" /></button>
+                <button onClick={() => setQty(p.slug, qty + 1)} className="p-2" aria-label={`زيادة كمية ${p.name}`}><Plus className="size-4" /></button>
                 <span className="w-8 text-center font-bold">{qty}</span>
-                <button onClick={() => setQty(p.slug, qty - 1)} className="p-2"><Minus className="size-4" /></button>
+                <button onClick={() => setQty(p.slug, qty - 1)} className="p-2" aria-label={`تقليل كمية ${p.name}`}><Minus className="size-4" /></button>
               </div>
               <button onClick={() => remove(p.slug)} className="p-2 text-destructive" aria-label="حذف"><Trash2 className="size-5" /></button>
             </div>

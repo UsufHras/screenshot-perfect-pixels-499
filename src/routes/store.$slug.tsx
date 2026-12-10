@@ -9,6 +9,7 @@ import { Container, meta } from "@/components/site";
 import { ProductCard } from "@/components/cards";
 
 export const Route = createFileRoute("/store/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ context, params }) => {
     const rows = await context.queryClient.ensureQueryData(productsQuery);
     const p = rows.map(toProduct).find((x) => x.slug === params.slug);
@@ -43,9 +44,9 @@ function ProductDetail() {
           {p.regulated && <div className="mt-4 flex gap-2 rounded-xl bg-warning-soft p-4 text-sm text-warning"><AlertTriangle className="size-5 shrink-0" />منتج مخصص للاستخدام المهني. يُنصح باستشارة الدكتور أو الاستعانة بفني متخصص قبل الاستخدام.</div>}
           <div className="mt-6 flex items-center gap-3">
             <div className="flex items-center rounded-xl border">
-              <button onClick={() => setQty(qty + 1)} className="p-3"><Plus className="size-4" /></button>
+              <button onClick={() => setQty(qty + 1)} className="p-3" aria-label={`زيادة كمية ${p.name}`}><Plus className="size-4" /></button>
               <span className="w-10 text-center font-bold">{qty}</span>
-              <button onClick={() => setQty(Math.max(1, qty - 1))} className="p-3"><Minus className="size-4" /></button>
+              <button onClick={() => setQty(Math.max(1, qty - 1))} className="p-3" aria-label={`تقليل كمية ${p.name}`}><Minus className="size-4" /></button>
             </div>
             <button disabled={!p.available} onClick={() => add(p.slug, qty)} className="btn btn-primary flex-1">أضف للسلة</button>
           </div>

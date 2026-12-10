@@ -3,6 +3,7 @@ import { faqs } from "@/lib/data";
 import { Container, PageHero, meta } from "@/components/site";
 
 export const Route = createFileRoute("/faq")({
+  staticData: { sitemap: true },
   head: () => meta("الأسئلة الشائعة", "إجابات عن أكثر الأسئلة شيوعًا حول خدمات مكافحة الآفات والسلامة."),
   component: () => (
     <>
