@@ -1,4 +1,5 @@
-import { createFileRoute, getRouterInstance } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { getRouterInstance } from "@tanstack/react-start";
 import { services } from "@/lib/data";
 import {
   isSitemapRouteIncluded,
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const { createClient } = await import("@supabase/supabase-js");
         const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
         const supabase = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-          auth: { persistSession: false, autoRefreshToken: false },
+          auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
           global: {
             fetch: (input, init) => {
               const headers = new Headers(init?.headers);
