@@ -1,0 +1,1 @@
+DROP POLICY "Anyone can upload attachments" ON storage.objects;

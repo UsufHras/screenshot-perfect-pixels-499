@@ -1,20 +1,21 @@
 import { useState, type FormEvent } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { readForm, saveSubmission, type Kind } from "./submit";
 
-async function uploadFiles(kind: Kind, form: HTMLFormElement) {
-  const paths: string[] = [];
-  const inputs = form.querySelectorAll<HTMLInputElement>('input[type="file"]');
-  for (const input of inputs) {
-    for (const file of Array.from(input.files ?? [])) {
-      const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
-      const path = `${kind}/${crypto.randomUUID()}.${ext}`;
-      const { error } = await supabase.storage.from("attachments").upload(path, file, { contentType: file.type });
-      if (error) throw error;
-      paths.push(path);
-    }
+async function submitRequest(kind: Kind, form: HTMLFormElement, data: Record<string, unknown>) {
+  if (kind !== "booking" && kind !== "consultation") {
+    await saveSubmission(kind, data);
+    return;
   }
-  return paths;
+
+  const body = new FormData();
+  body.set("kind", kind);
+  body.set("data", JSON.stringify(data));
+  for (const input of form.querySelectorAll<HTMLInputElement>('input[type="file"]')) {
+    for (const file of Array.from(input.files ?? [])) body.append("files", file);
+  }
+
+  const response = await fetch("/api/public/attachments", { method: "POST", body });
+  if (!response.ok) throw new Error("Request submission failed");
 }
 
 export function useSubmit(kind: Kind, extra?: () => Record<string, unknown>) {
@@ -26,8 +27,7 @@ export function useSubmit(kind: Kind, extra?: () => Record<string, unknown>) {
     const form = e.currentTarget;
     setLoading(true); setError(null);
     try {
-      const attachments = await uploadFiles(kind, form);
-      await saveSubmission(kind, { ...readForm(form), ...(extra?.() ?? {}), ...(attachments.length ? { attachments } : {}) });
+      await submitRequest(kind, form, { ...readForm(form), ...(extra?.() ?? {}) });
       setDone(true);
     } catch (err) {
       console.error(err);

@@ -50,6 +50,13 @@
       "when": 1796191332630,
       "tag": "0006_restrict_product_stock_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797044434162,
+      "tag": "0007_secure_public_form_attachments",
+      "breakpoints": true
     }
   ]
 }

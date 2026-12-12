@@ -38,6 +38,7 @@ import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin.orders'
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
+import { Route as ApiPublicAttachmentsRouteImport } from './routes/api/public/attachments'
 import { Route as ApiPublicProductImageRouteImport } from './routes/api/public/product-image'
 
 const IndexRoute = IndexRouteImport.update({
@@ -191,6 +192,11 @@ const AuthenticatedAdminProductsRoute =
     path: '/products',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiPublicAttachmentsRoute = ApiPublicAttachmentsRouteImport.update({
+  id: '/api/public/attachments',
+  path: '/api/public/attachments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicProductImageRoute = ApiPublicProductImageRouteImport.update({
   id: '/api/public/product-image',
   path: '/api/public/product-image',
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/api/public/attachments': typeof ApiPublicAttachmentsRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -255,6 +262,7 @@ export interface FileRoutesByTo {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/api/public/attachments': typeof ApiPublicAttachmentsRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
@@ -288,6 +296,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/orders': typeof AuthenticatedAdminOrdersRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/api/public/attachments': typeof ApiPublicAttachmentsRoute
   '/api/public/product-image': typeof ApiPublicProductImageRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/orders'
     | '/admin/products'
+    | '/api/public/attachments'
     | '/api/public/product-image'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/orders'
     | '/admin/products'
+    | '/api/public/attachments'
     | '/api/public/product-image'
     | '/admin'
   id:
@@ -383,6 +394,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/orders'
     | '/_authenticated/admin/products'
+    | '/api/public/attachments'
     | '/api/public/product-image'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
@@ -408,6 +420,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
+  ApiPublicAttachmentsRoute: typeof ApiPublicAttachmentsRoute
   ApiPublicProductImageRoute: typeof ApiPublicProductImageRoute
 }
 
@@ -616,6 +629,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/public/attachments': {
+      id: '/api/public/attachments'
+      path: '/api/public/attachments'
+      fullPath: '/api/public/attachments'
+      preLoaderRoute: typeof ApiPublicAttachmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/product-image': {
       id: '/api/public/product-image'
       path: '/api/public/product-image'
@@ -683,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
+  ApiPublicAttachmentsRoute: ApiPublicAttachmentsRoute,
   ApiPublicProductImageRoute: ApiPublicProductImageRoute,
 }
 export const routeTree = rootRouteImport
